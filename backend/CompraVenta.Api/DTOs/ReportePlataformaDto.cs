@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // reporte de toda la plataforma para el administrador
     public class ReportePlataformaDto
     {
         public string Desde { get; set; }

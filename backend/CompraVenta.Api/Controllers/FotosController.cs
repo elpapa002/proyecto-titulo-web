@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CompraVenta.Api.Controllers
 {
-    // fotos de las publicaciones, guardadas en la base (tabla foto)
+    // fotos de las publicaciones, guardadas en la base (tabla foto). Maximo 4 fotos de 2 MB por publicacion
     [ApiController]
     [Route("api/fotos")]
     public class FotosController : ControllerBase
@@ -18,62 +18,100 @@ namespace CompraVenta.Api.Controllers
         private readonly AppDbContext _context;
         public FotosController(AppDbContext context) => _context = context;
 
+        // GET /api/fotos/{id}
+        // entrega la imagen de una foto
+        // ruta: id
+        // responde: 200 ok, 404 no existe, 500 error del servidor
         // publica (sin token) para que funcione en <img src="...">
         [HttpGet("{id}")]
         public async Task<IActionResult> GetFoto(int id)
         {
-            var foto = await _context.Fotos.FindAsync(id);
-            if (foto is null) return NotFound(RespuestaApi.Error("No existe la foto."));
-            Response.Headers.CacheControl = "public, max-age=86400";
-            return File(foto.Datos, foto.Tipo);
+            try
+            {
+                var foto = await _context.Fotos.FindAsync(id);
+                if (foto is null) return NotFound(RespuestaApi.Error("No existe la foto."));
+                Response.Headers.CacheControl = "public, max-age=86400";
+                return File(foto.Datos, foto.Tipo);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error en GetFoto: {ex.Message}");
+                return StatusCode(500, RespuestaApi.Error("No se pudo obtener la foto."));
+            }
         }
 
+        // POST /api/productos/{productoId}/fotos
+        // sube una foto en base64 a una publicacion propia; se revisa que de verdad sea JPG, PNG o WEBP
+        // ruta: productoId
+        // body: FotoCrearDto (tipo, datos)
+        // responde: 201 creado, 400 datos invalidos, 403 sin permiso, 404 no existe, 409 conflicto,
+        // 500 error del servidor
         [HttpPost("/api/productos/{productoId}/fotos")]
         public async Task<IActionResult> SubirFoto(int productoId, FotoCrearDto datos)
         {
-            var producto = await _context.Productos.FindAsync(productoId);
-            if (producto is null) return NotFound(RespuestaApi.Error("No existe la publicación."));
-            if (!this.Puede(producto.VendedorId)) return this.SinPermiso("Solo puedes subir fotos a tus propias publicaciones.");
-
-            byte[] bytes;
             try
             {
-                var texto = datos.Datos.Contains(",") ? datos.Datos.Substring(datos.Datos.IndexOf(',') + 1) : datos.Datos;
-                bytes = Convert.FromBase64String(texto.Trim());
+                var producto = await _context.Productos.FindAsync(productoId);
+                if (producto is null) return NotFound(RespuestaApi.Error("No existe la publicación."));
+                if (!this.Puede(producto.VendedorId)) return this.SinPermiso("Solo puedes subir fotos a tus propias publicaciones.");
+
+                byte[] bytes;
+                try
+                {
+                    var texto = datos.Datos.Contains(",") ? datos.Datos.Substring(datos.Datos.IndexOf(',') + 1) : datos.Datos;
+                    bytes = Convert.FromBase64String(texto.Trim());
+                }
+                catch (FormatException)
+                {
+                    return BadRequest(RespuestaApi.Error("Datos inválidos.", new List<string> { "La foto debe venir en base64." }));
+                }
+
+                var errores = new List<string>();
+                var tipo = TipoReal(bytes);
+                if (tipo == null) errores.Add("La foto debe ser JPG, PNG o WEBP.");
+                else if (tipo != datos.Tipo) errores.Add($"El archivo es {tipo} y no {datos.Tipo}.");
+                if (bytes.Length > MaximoBytes) errores.Add("Cada foto puede pesar como máximo 2 MB.");
+                if (errores.Count > 0) return BadRequest(RespuestaApi.Error("Datos inválidos.", errores));
+
+                var cantidad = await _context.Fotos.CountAsync(f => f.ProductoId == productoId);
+                if (cantidad >= MaximoFotos) return Conflict(RespuestaApi.Error($"Cada publicación puede tener como máximo {MaximoFotos} fotos."));
+
+                var orden = cantidad == 0 ? 0 : await _context.Fotos.Where(f => f.ProductoId == productoId).MaxAsync(f => f.Orden) + 1;
+                var foto = new Foto { ProductoId = productoId, Orden = orden, Tipo = tipo, Datos = bytes };
+                _context.Fotos.Add(foto);
+                await _context.SaveChangesAsync();
+                return Created($"/api/fotos/{foto.Id}", RespuestaApi.Exito("Foto subida.", new FotoDto { Id = foto.Id, Orden = foto.Orden }));
             }
-            catch (FormatException)
+            catch (Exception ex)
             {
-                return BadRequest(RespuestaApi.Error("Datos inválidos.", new List<string> { "La foto debe venir en base64." }));
+                Console.WriteLine($"Error en SubirFoto: {ex.Message}");
+                return StatusCode(500, RespuestaApi.Error("No se pudo subir la foto."));
             }
-
-            var errores = new List<string>();
-            var tipo = TipoReal(bytes);
-            if (tipo == null) errores.Add("La foto debe ser JPG, PNG o WEBP.");
-            else if (tipo != datos.Tipo) errores.Add($"El archivo es {tipo} y no {datos.Tipo}.");
-            if (bytes.Length > MaximoBytes) errores.Add("Cada foto puede pesar como máximo 2 MB.");
-            if (errores.Count > 0) return BadRequest(RespuestaApi.Error("Datos inválidos.", errores));
-
-            var cantidad = await _context.Fotos.CountAsync(f => f.ProductoId == productoId);
-            if (cantidad >= MaximoFotos) return Conflict(RespuestaApi.Error($"Cada publicación puede tener como máximo {MaximoFotos} fotos."));
-
-            var orden = cantidad == 0 ? 0 : await _context.Fotos.Where(f => f.ProductoId == productoId).MaxAsync(f => f.Orden) + 1;
-            var foto = new Foto { ProductoId = productoId, Orden = orden, Tipo = tipo, Datos = bytes };
-            _context.Fotos.Add(foto);
-            await _context.SaveChangesAsync();
-            return Created($"/api/fotos/{foto.Id}", RespuestaApi.Exito("Foto subida.", new FotoDto { Id = foto.Id, Orden = foto.Orden }));
         }
 
+        // DELETE /api/fotos/{id}
+        // quita una foto de una publicacion propia
+        // ruta: id
+        // responde: 200 ok, 403 sin permiso, 404 no existe, 500 error del servidor
         [HttpDelete("{id}")]
         public async Task<IActionResult> EliminarFoto(int id)
         {
-            var foto = await _context.Fotos.FindAsync(id);
-            if (foto is null) return NotFound(RespuestaApi.Error("No existe la foto."));
-            var producto = await _context.Productos.FindAsync(foto.ProductoId);
-            if (!this.Puede(producto.VendedorId)) return this.SinPermiso("Solo puedes quitar fotos de tus propias publicaciones.");
+            try
+            {
+                var foto = await _context.Fotos.FindAsync(id);
+                if (foto is null) return NotFound(RespuestaApi.Error("No existe la foto."));
+                var producto = await _context.Productos.FindAsync(foto.ProductoId);
+                if (!this.Puede(producto.VendedorId)) return this.SinPermiso("Solo puedes quitar fotos de tus propias publicaciones.");
 
-            _context.Fotos.Remove(foto);
-            await _context.SaveChangesAsync();
-            return Ok(RespuestaApi.Exito("Foto eliminada correctamente.", null));
+                _context.Fotos.Remove(foto);
+                await _context.SaveChangesAsync();
+                return Ok(RespuestaApi.Exito("Foto eliminada correctamente.", null));
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error en EliminarFoto: {ex.Message}");
+                return StatusCode(500, RespuestaApi.Error("No se pudo eliminar la foto."));
+            }
         }
 
         // se revisan los primeros bytes del archivo, no solo lo que dice el navegador

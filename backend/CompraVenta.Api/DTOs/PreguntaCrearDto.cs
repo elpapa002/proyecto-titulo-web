@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // pregunta nueva de un cliente en una publicacion
     public class PreguntaCrearDto
     {
         public int ProductoId { get; set; }

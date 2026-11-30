@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // variante que devuelve la API, con su precio de oferta si hay
     public class VarianteDto
     {
         public int Id { get; set; }

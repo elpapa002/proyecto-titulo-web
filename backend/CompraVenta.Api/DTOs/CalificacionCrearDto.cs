@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // datos que manda el cliente para calificar una compra
     public class CalificacionCrearDto
     {
         [Range(1, int.MaxValue, ErrorMessage = "Falta la compra que se califica.")]

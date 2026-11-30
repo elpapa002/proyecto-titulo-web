@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla foto: imagenes de las publicaciones (se guardan los bytes)
     [Table("foto")]
     public class Foto
     {

@@ -3,6 +3,7 @@ using CompraVenta.Api.Utilidades;
 
 namespace CompraVenta.Api.DTOs
 {
+    // datos para editar un usuario; lo que viene en null no se cambia
     public class UsuarioEditarDto
     {
         [StringLength(12, ErrorMessage = "El RUN no puede tener más de 12 caracteres.")]

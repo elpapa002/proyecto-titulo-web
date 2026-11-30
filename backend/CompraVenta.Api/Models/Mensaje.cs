@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla mensaje: mensajes del chat entre un cliente y un emprendedor
     [Table("mensaje")]
     public class Mensaje
     {

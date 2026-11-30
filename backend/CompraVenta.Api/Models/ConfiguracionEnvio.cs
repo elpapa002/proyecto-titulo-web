@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla configuracion_envio: como cobra el despacho cada emprendedor y si tiene retiro en el local
     [Table("configuracion_envio")]
     public class ConfiguracionEnvio
     {

@@ -3,6 +3,7 @@ using CompraVenta.Api.Utilidades;
 
 namespace CompraVenta.Api.DTOs
 {
+    // RUN y clave para iniciar sesion
     public class LoginDto
     {
         [Required(ErrorMessage = "El RUN es obligatorio.")]

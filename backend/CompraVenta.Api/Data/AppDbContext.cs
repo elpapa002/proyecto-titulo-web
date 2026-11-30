@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CompraVenta.Api.Data
 {
+    // conexion con PostgreSQL: cada DbSet es una tabla de la base
     public class AppDbContext : DbContext
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }

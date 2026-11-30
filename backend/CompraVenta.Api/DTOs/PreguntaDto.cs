@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // pregunta que devuelve la API, con su respuesta si la tiene
     public class PreguntaDto
     {
         public int Id { get; set; }

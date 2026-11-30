@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // publicacion que devuelve la API, con oferta, variantes, fotos y relacionados
     public class ProductoDto
     {
         public int Id { get; set; }

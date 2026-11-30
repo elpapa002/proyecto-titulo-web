@@ -1,7 +1,9 @@
 namespace CompraVenta.Api.Utilidades
 {
+    // funciones para validar y dar formato al RUN o RUT chileno
     public static class Rut
     {
+        // deja solo los numeros y la K (saca puntos y guion)
         public static string Limpiar(string rut)
         {
             if (rut == null) return "";
@@ -29,6 +31,7 @@ namespace CompraVenta.Api.Utilidades
             return resto.ToString();
         }
 
+        // revisa el largo y que el digito verificador calce
         public static bool EsValido(string rut)
         {
             var limpio = Limpiar(rut);
@@ -39,6 +42,7 @@ namespace CompraVenta.Api.Utilidades
             return CalcularDv(numero) == dv;
         }
 
+        // deja el RUN como 12.345.678-9
         public static string Formatear(string rut)
         {
             var limpio = Limpiar(rut);

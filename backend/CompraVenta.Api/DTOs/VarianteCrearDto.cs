@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // talla o color de una publicacion, con su SKU, stock y precio
     public class VarianteCrearDto
     {
         // al editar se manda el id de la variante que ya existia; las nuevas van sin id

@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // datos para crear o editar una oferta
     public class OfertaCrearDto
     {
         public int VendedorId { get; set; }

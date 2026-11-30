@@ -67,7 +67,7 @@ builder.Services.AddCors(opciones =>
 var app = builder.Build();
 
 // "dotnet run -- migrar" crea las tablas en una base vacia con las migraciones de la carpeta Migrations
-// (en la Raspberry la base se crea con los scripts de database/, que dejan las mismas tablas y ademas cargan los datos de prueba)
+// (en la Raspberry la base se crea con los scripts de backend/database/, que dejan las mismas tablas y ademas cargan los datos de prueba)
 if (args.Contains("migrar"))
 {
     using var alcance = app.Services.CreateScope();

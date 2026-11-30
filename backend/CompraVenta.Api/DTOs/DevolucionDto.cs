@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // devolucion que devuelve la API
     public class DevolucionDto
     {
         public int Id { get; set; }

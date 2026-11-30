@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla variante: tallas o colores de una publicacion, cada una con su stock
     [Table("variante")]
     public class Variante
     {

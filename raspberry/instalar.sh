@@ -71,11 +71,14 @@ if [ -n "$TABLAS" ] && [ "$NUEVAS" != "t" ]; then
 fi
 if [ "$REINICIAR_DATOS" = "si" ] || [ -z "$TABLAS" ]; then
   echo "Cargando tablas y datos de prueba"
-  $BD -o /dev/null -f "$RAIZ/database/01_tablas.sql"
-  $BD -o /dev/null -f "$RAIZ/database/02_datos.sql"
+  $BD -o /dev/null -f "$RAIZ/backend/database/01_tablas.sql"
+  $BD -o /dev/null -f "$RAIZ/backend/database/02_datos.sql"
+  $BD -o /dev/null -f "$RAIZ/backend/database/03_fotos.sql"
 else
-  echo "La base ya tiene datos, se mantienen (para borrarlos usa REINICIAR_DATOS=si)"
+  echo "La base ya tiene datos, se mantienen (para borrarlos y cargar las fotos de ejemplo usa REINICIAR_DATOS=si)"
 fi
+# las cotizaciones ahora guardan la talla o el color en el nombre del detalle (no borra datos)
+$BD -c "ALTER TABLE detalle_cotizacion ALTER COLUMN nombre TYPE VARCHAR(150)"
 unset PGPASSWORD
 
 echo "4/7 Revisando .NET 8"
@@ -92,7 +95,7 @@ fi
 echo ".NET $("$DOTNET" --version)"
 
 echo "5/7 Compilando el frontend"
-cd "$RAIZ"
+cd "$RAIZ/frontend"
 npm install --no-audit --no-fund
 VITE_API_URL=/api VITE_USAR_BACKEND=true npm run build
 
@@ -101,7 +104,7 @@ sudo mkdir -p "$DESTINO"
 sudo chown "$USUARIO" "$DESTINO"
 "$DOTNET" publish "$RAIZ/backend/CompraVenta.Api/CompraVenta.Api.csproj" -c Release -o "$DESTINO/api"
 rm -rf "$DESTINO/api/wwwroot"
-cp -r "$RAIZ/dist" "$DESTINO/api/wwwroot"
+cp -r "$RAIZ/frontend/dist" "$DESTINO/api/wwwroot"
 # la clave de la base queda solo en este .env, que lee el backend al partir
 SECRETO_TOKEN="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
 {

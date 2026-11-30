@@ -3,6 +3,7 @@ using CompraVenta.Api.Utilidades;
 
 namespace CompraVenta.Api.DTOs
 {
+    // datos con que el administrador crea un usuario
     public class UsuarioCrearDto
     {
         [Required(ErrorMessage = "El RUN es obligatorio.")]

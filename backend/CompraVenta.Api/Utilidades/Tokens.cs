@@ -11,11 +11,13 @@ namespace CompraVenta.Api.Utilidades
         // (los tokens dejan de servir cuando se reinicia el backend)
         private static byte[] _secreto = RandomNumberGenerator.GetBytes(32);
 
+        // usa el secreto del .env (Auth__Secreto) para firmar los tokens
         public static void Configurar(string secreto)
         {
             if (!string.IsNullOrWhiteSpace(secreto)) _secreto = Encoding.UTF8.GetBytes(secreto);
         }
 
+        // arma el token con el id, los roles y la hora en que vence (8 horas), y lo firma
         public static string Crear(int usuarioId, IEnumerable<string> roles, int horas = 8)
         {
             var expira = DateTimeOffset.UtcNow.AddHours(horas).ToUnixTimeSeconds();
@@ -24,6 +26,7 @@ namespace CompraVenta.Api.Utilidades
             return cuerpo + "." + ABase64Url(Firmar(cuerpo));
         }
 
+        // revisa la firma y que no este vencido; si esta bien entrega el id y los roles
         public static bool TryLeer(string token, out int usuarioId, out string[] roles)
         {
             usuarioId = 0;
@@ -47,17 +50,20 @@ namespace CompraVenta.Api.Utilidades
             }
         }
 
+        // firma HMAC-SHA256 del texto con el secreto
         private static byte[] Firmar(string texto)
         {
             using var hmac = new HMACSHA256(_secreto);
             return hmac.ComputeHash(Encoding.UTF8.GetBytes(texto));
         }
 
+        // pasa bytes a base64 sin los caracteres que molestan en una URL
         private static string ABase64Url(byte[] bytes)
         {
             return Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
         }
 
+        // lo contrario de ABase64Url
         private static byte[] DeBase64Url(string texto)
         {
             var base64 = texto.Replace('-', '+').Replace('_', '/');

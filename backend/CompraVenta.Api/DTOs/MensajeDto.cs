@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // mensaje del chat que devuelve la API
     public class MensajeDto
     {
         public int Id { get; set; }

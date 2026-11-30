@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // compañia que devuelve la API
     public class CompaniaDto
     {
         public int Id { get; set; }

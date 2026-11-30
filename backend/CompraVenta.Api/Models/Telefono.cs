@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla telefono: telefonos de una persona
     [Table("telefono")]
     public class Telefono
     {

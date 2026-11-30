@@ -7,11 +7,12 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace CompraVenta.Api.Migrations
 {
-    // tablas del Avance 2 (las mismas de database/01_tablas.sql de esa version)
+    // tablas del Avance 2 (las mismas de backend/database/01_tablas.sql de esa version)
     [DbContext(typeof(AppDbContext))]
     [Migration("20261019000000_InicioBase")]
     public partial class InicioBase : Migration
     {
+        // crea las tablas
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
@@ -420,6 +421,7 @@ namespace CompraVenta.Api.Migrations
                 filter: "sku <> ''");
         }
 
+        // borra las tablas (deshace la migracion)
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(name: "notificacion");

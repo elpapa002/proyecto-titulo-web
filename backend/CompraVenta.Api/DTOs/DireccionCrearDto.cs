@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // datos de una direccion de despacho para crear o editar
     public class DireccionCrearDto
     {
         public int UsuarioId { get; set; }

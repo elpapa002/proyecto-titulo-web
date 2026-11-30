@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla cotizacion: pedido de precio de un cliente a un emprendedor y su respuesta
     [Table("cotizacion")]
     public class Cotizacion
     {

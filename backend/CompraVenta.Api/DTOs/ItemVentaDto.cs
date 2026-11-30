@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // un producto (y su variante) con cantidad y precio dentro de una compra
     public class ItemVentaDto
     {
         public int? ProductoId { get; set; }

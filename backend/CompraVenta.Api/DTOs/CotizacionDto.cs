@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // cotizacion que devuelve la API, con su detalle y la respuesta del emprendedor
     public class CotizacionDto
     {
         public int Id { get; set; }

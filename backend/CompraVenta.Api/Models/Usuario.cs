@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla usuario: personas registradas con sus roles (cliente, emprendedor y/o admin)
     [Table("usuario")]
     public class Usuario
     {

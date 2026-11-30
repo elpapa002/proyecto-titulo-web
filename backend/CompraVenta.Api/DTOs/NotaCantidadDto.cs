@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // cuantas calificaciones hay de cierta cantidad de estrellas (para el reporte)
     public class NotaCantidadDto
     {
         public int Estrellas { get; set; }

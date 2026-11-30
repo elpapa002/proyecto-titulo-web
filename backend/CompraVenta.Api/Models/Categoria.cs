@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla categoria: categorias y subcategorias (padre_id apunta a la categoria de arriba)
     [Table("categoria")]
     public class Categoria
     {

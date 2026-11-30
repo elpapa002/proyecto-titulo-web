@@ -3,6 +3,7 @@ using CompraVenta.Api.Utilidades;
 
 namespace CompraVenta.Api.DTOs
 {
+    // correo adicional que se agrega o se edita
     public class CorreoCrearDto
     {
         public int UsuarioId { get; set; }

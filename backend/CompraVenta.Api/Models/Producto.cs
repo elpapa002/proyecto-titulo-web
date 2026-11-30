@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla producto: publicaciones de los emprendedores (productos o servicios)
     [Table("producto")]
     public class Producto
     {

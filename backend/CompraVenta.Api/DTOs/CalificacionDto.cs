@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // calificacion que devuelve la API, con el nombre del cliente
     public class CalificacionDto
     {
         public int Id { get; set; }

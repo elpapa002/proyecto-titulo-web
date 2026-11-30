@@ -32,6 +32,7 @@ namespace CompraVenta.Api.Utilidades
             return configuracion.CostoBase + adicionales * configuracion.CostoKilo;
         }
 
+        // configuracion de envio del emprendedor; si no tiene, una por defecto (por comuna y sin retiro)
         public static async Task<ConfiguracionEnvio> Configuracion(AppDbContext context, int vendedorId)
         {
             return await context.ConfiguracionesEnvio.FindAsync(vendedorId) ?? new ConfiguracionEnvio { VendedorId = vendedorId };

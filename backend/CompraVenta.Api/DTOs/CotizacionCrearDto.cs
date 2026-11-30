@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // lo que manda el cliente para pedir una cotizacion: productos, cantidades y mensaje
     public class CotizacionCrearDto
     {
         [Range(1, int.MaxValue, ErrorMessage = "Falta el cliente de la cotización.")]

@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // reporte de ventas de un emprendedor
     public class ReporteVendedorDto
     {
         public string Tienda { get; set; }

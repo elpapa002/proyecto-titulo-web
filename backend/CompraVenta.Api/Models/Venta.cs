@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla venta: compra de un cliente a un emprendedor, con envio, pago y estado del pedido
     [Table("venta")]
     public class Venta
     {

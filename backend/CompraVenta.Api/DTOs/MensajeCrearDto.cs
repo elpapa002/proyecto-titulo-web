@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // mensaje nuevo del chat entre cliente y emprendedor
     public class MensajeCrearDto
     {
         [Range(1, int.MaxValue, ErrorMessage = "Falta el cliente de la conversación.")]

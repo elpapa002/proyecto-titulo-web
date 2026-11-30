@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // forma de cobrar el despacho de un emprendedor (por comuna o por peso) y el retiro en el local
     public class ConfiguracionEnvioDto
     {
         public int VendedorId { get; set; }

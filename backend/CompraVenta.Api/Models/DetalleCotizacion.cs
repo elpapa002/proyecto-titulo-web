@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla detalle_cotizacion: cada producto de una cotizacion con su cantidad y su precio
     [Table("detalle_cotizacion")]
     public class DetalleCotizacion
     {

@@ -5,21 +5,25 @@ API REST hecha en ASP.NET Core (.NET 8) con Entity Framework Core y PostgreSQL, 
 ## Estructura
 
 1. `Controllers/`: los endpoints, uno por recurso.
-2. `Models/`: las entidades, mapeadas a las tablas de `database/01_tablas.sql`.
+2. `Models/`: las entidades, mapeadas a las tablas de `backend/database/01_tablas.sql`.
 3. `DTOs/`: lo que se recibe y lo que se devuelve. Ningún DTO de respuesta trae el hash de la clave.
 4. `Data/AppDbContext.cs`: la conexión a PostgreSQL.
-5. `Migrations/`: migraciones de Entity Framework. `InicioBase` crea las 17 tablas del Avance 2 y `Avance3` agrega las de variantes, fotos, relacionados, configuración de envío y correos. Dejan la misma base que `database/01_tablas.sql`.
+5. `Migrations/`: migraciones de Entity Framework. `InicioBase` crea las 17 tablas del Avance 2 y `Avance3` agrega las de variantes, fotos, relacionados, configuración de envío y correos. `CotizacionVariantes` agranda el nombre del detalle de la cotización para guardar la talla y el color. Dejan la misma base que `backend/database/01_tablas.sql`.
 6. `Utilidades/`: validación de RUN, formatos, claves (`Claves.cs`), tokens de sesión (`Tokens.cs`), permisos por persona (`Permisos.cs`) y armado de las respuestas.
 7. `Program.cs`: lectura del `.env`, controladores, CORS, conexión, revisión del token en cada llamada, manejo de errores y la página del frontend (carpeta `wwwroot`).
+
+Cada controlador, DTO y modelo tiene un comentario al comienzo de la clase. Antes de cada endpoint hay un comentario con el método y la ruta, qué hace, qué recibe (ruta, query o body) y qué códigos puede responder.
+
+Cada endpoint tiene su `try/catch`: si algo falla (por ejemplo, la base no responde) devuelve 500 con un mensaje propio y el detalle queda en la consola del servidor (en la Raspberry, `sudo journalctl -u compraventa`).
 
 Todas las respuestas tienen la forma `{ "success", "message", "data", "errors" }` y usan los códigos 200, 201, 400, 401, 403, 404, 409 y 500. Al eliminar se responde 200 con un mensaje, igual que en la API de ejemplo del profe.
 
 ## Cómo correrlo
 
 1. Tener instalado el SDK de .NET 8 y PostgreSQL (16 o más nuevo). Si el computador solo tiene .NET 10 u 11, igual corre, porque el proyecto tiene `RollForward` en el `.csproj`.
-2. Crear la base y cargar los datos como dice `database/README.md`.
+2. Crear la base y cargar los datos como dice `backend/database/README.md`.
 3. En `backend/CompraVenta.Api`, copiar `.env.example` como `.env`, poner la clave real de PostgreSQL y, si se quiere, una frase en `Auth__Secreto` (sin ella las sesiones se cierran cada vez que se reinicia el backend). El `.env` no se sube a GitHub (está en el `.gitignore`), así la clave no queda en el repositorio. `appsettings.Example.json` muestra los mismos datos en formato json.
-4. Si la base está vacía, las tablas también se pueden crear con las migraciones: `dotnet run -- migrar`. Después se cargan los datos de prueba con `database/02_datos.sql`.
+4. Si la base está vacía, las tablas también se pueden crear con las migraciones: `dotnet run -- migrar`. Después se cargan los datos de prueba con `backend/database/02_datos.sql` y las fotos con `backend/database/03_fotos.sql`.
 5. Ejecutar:
 
 ```bash
@@ -29,7 +33,7 @@ dotnet run
 ```
 
 6. La API queda en `http://localhost:5000` (en la Raspberry, `http://IP_RASPBERRY:5000`). Al abrir `http://localhost:5000/api` responde un mensaje de bienvenida con las instrucciones.
-7. Para que el frontend use el backend, crear un archivo `.env` en la raíz del proyecto React con:
+7. Para que el frontend use el backend, crear un archivo `.env` en la carpeta `frontend/` con:
 
 ```
 VITE_API_URL=http://localhost:5000/api
@@ -44,7 +48,7 @@ y volver a ejecutar `npm run dev`. Con `VITE_USAR_BACKEND=false` el frontend sig
 
 La clave nunca viaja en texto plano del frontend al backend.
 
-1. En el frontend, antes de enviar, `src/utils/clave.js` cifra la clave con bcrypt (librería `bcryptjs`, 10 rondas). La sal sale del RUN, así el mismo usuario siempre genera el mismo valor y el backend lo puede comparar. Se usa en login, registro y cambio de clave (`authService.js` y `userService.js`).
+1. En el frontend, antes de enviar, `frontend/src/utils/clave.js` cifra la clave con bcrypt (librería `bcryptjs`, 10 rondas). La sal sale del RUN, así el mismo usuario siempre genera el mismo valor y el backend lo puede comparar. Se usa en login, registro y cambio de clave (`authService.js` y `userService.js`).
 2. El backend rechaza con 400 cualquier clave que no venga cifrada (validación `Claves.FormatoCifrado` en los DTO).
 3. En el registro, ese valor cifrado se vuelve a cifrar con `BCrypt.Net.BCrypt.HashPassword` (sal aleatoria) y se guarda en `clave_hash`. En la base nunca queda la clave ni lo que mandó el frontend.
 4. En el inicio de sesión se compara con `BCrypt.Net.BCrypt.Verify`. Si el RUN no existe o la clave no coincide responde 401.
@@ -69,15 +73,15 @@ Al iniciar sesión el backend entrega un token firmado con HMAC-SHA256 (`Utilida
 
 ## Probar con Postman
 
-Se sigue la misma idea de la API de ejemplo del profe (ApiEstudiantesPostman), pero con los datos del proyecto, que quedan guardados en PostgreSQL. Para volver a los datos de ejemplo se cargan otra vez los scripts de `database/`.
+Se sigue la misma idea de la API de ejemplo del profe (ApiEstudiantesPostman), pero con los datos del proyecto, que quedan guardados en PostgreSQL. Para volver a los datos de ejemplo se cargan otra vez los scripts de `backend/database/`.
 
 ### Colección
 
-1. Importar `backend/postman/CompraVenta.postman_collection.json`. La variable `baseUrl` viene con `http://localhost:5000`; para la Raspberry se cambia por `http://IP_RASPBERRY:5000`.
+1. Importar `postman/CompraVenta.postman_collection.json`. La variable `baseUrl` viene con `http://localhost:5000`; para la Raspberry se cambia por `http://IP_RASPBERRY:5000`.
 2. Antes de cada petición la colección inicia sesión sola como administrador y guarda el token en la variable `token`. Todas las peticiones lo mandan como Bearer (pestaña Authorization de la colección).
 3. La primera carpeta, "Informe: login y 4 CRUDs por perfil", es la del informe técnico: login de cliente, emprendedor y administrador (cada uno guarda su token) y los CRUD completos de direcciones (cliente), publicaciones (emprendedor), compañías y usuarios (administrador), cada uno con el token de su rol y un caso de 403. Se puede correr sola y varias veces.
 4. La carpeta Demostración tiene la secuencia sugerida en la API de ejemplo del profe. La última, Seguridad, muestra los casos sin token (401) y sin permiso (403).
-5. Se corre en orden sobre una base recién cargada (266 peticiones y 565 pruebas, todas pasan). Las claves de los cuerpos van cifradas como lo hace el frontend y la descripción de cada petición dice la clave sin cifrar. Las fechas de las ofertas se calculan desde el día de hoy.
+5. Se corre en orden sobre una base recién cargada (269 peticiones y 572 pruebas, todas pasan). Las claves de los cuerpos van cifradas como lo hace el frontend y la descripción de cada petición dice la clave sin cifrar. Las fechas de las ofertas se calculan desde el día de hoy.
 
 ### Secuencia sugerida para la demostración
 

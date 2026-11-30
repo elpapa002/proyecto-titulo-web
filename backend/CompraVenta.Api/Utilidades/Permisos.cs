@@ -6,6 +6,7 @@ namespace CompraVenta.Api.Utilidades
         // de un emprendedor, cualquier usuario con sesion puede ver sus publicaciones, ofertas y costos de envio
         private static readonly string[] DatosPublicosDelVendedor = { "productos", "ofertas", "envios" };
 
+        // si la ruta lleva el id de una persona (usuarios, clientes, vendedores, conversaciones), revisa que sea quien llama
         public static bool EsDelUsuario(string ruta, string metodo, int usuarioId)
         {
             var partes = ruta.Trim('/').Split('/');

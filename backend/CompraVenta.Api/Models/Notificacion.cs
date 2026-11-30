@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla notificacion: avisos para cada persona
     [Table("notificacion")]
     public class Notificacion
     {

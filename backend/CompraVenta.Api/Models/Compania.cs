@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla compania: empresa a la que puede pertenecer un emprendedor
     [Table("compania")]
     public class Compania
     {

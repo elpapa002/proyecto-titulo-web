@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // respuesta del emprendedor a una devolucion (Aprobada o Rechazada)
     public class ResolverDevolucionDto
     {
         [Required(ErrorMessage = "El estado es obligatorio.")]

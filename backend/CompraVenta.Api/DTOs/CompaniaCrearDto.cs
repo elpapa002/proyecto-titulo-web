@@ -3,6 +3,7 @@ using CompraVenta.Api.Utilidades;
 
 namespace CompraVenta.Api.DTOs
 {
+    // datos para crear o editar una compañia
     public class CompaniaCrearDto
     {
         [Required(ErrorMessage = "El RUT de la empresa es obligatorio.")]

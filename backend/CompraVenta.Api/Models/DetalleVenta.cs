@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla detalle_venta: cada producto de una compra con su cantidad y el precio pagado
     [Table("detalle_venta")]
     public class DetalleVenta
     {

@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // direccion que devuelve la API
     public class DireccionDto
     {
         public int Id { get; set; }

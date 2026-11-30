@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // respuesta del emprendedor dentro de una cotizacion, con la vigencia y el precio reajustado si expiro
     public class RespuestaCotizacionDto
     {
         public List<PrecioCotizacionDto> Precios { get; set; }

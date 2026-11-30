@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla oferta: precio rebajado de una publicacion entre dos fechas
     [Table("oferta")]
     public class Oferta
     {

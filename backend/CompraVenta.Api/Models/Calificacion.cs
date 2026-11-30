@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla calificacion: nota del producto y del vendedor que deja un cliente por una compra
     [Table("calificacion")]
     public class Calificacion
     {

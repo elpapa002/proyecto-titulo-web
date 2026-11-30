@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // medio de pago de la compra (tipo, marca y ultimos 4 digitos)
     public class MedioPagoDto
     {
         [Required(ErrorMessage = "El tipo de medio de pago es obligatorio.")]

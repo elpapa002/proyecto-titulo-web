@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // costo y dias de despacho a una comuna, para crear o editar
     public class CostoEnvioCrearDto
     {
         public int VendedorId { get; set; }

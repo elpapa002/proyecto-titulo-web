@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla pregunta: preguntas de los clientes en una publicacion y su respuesta
     [Table("pregunta")]
     public class Pregunta
     {

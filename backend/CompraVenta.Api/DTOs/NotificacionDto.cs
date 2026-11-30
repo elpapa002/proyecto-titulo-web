@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // aviso que devuelve la API
     public class NotificacionDto
     {
         public int Id { get; set; }

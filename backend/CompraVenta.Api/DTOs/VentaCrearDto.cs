@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // datos de la compra: productos, medio de pago y direccion o retiro en el local
     public class VentaCrearDto
     {
         [Range(1, int.MaxValue, ErrorMessage = "Falta el cliente de la compra.")]

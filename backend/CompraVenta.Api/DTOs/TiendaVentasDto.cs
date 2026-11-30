@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // tienda en el ranking de las que mas venden (reporte de la plataforma)
     public class TiendaVentasDto
     {
         public int Lugar { get; set; }

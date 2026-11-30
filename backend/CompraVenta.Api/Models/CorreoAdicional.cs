@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla correo_adicional: correos extra de una persona (el principal esta en usuario)
     [Table("correo_adicional")]
     public class CorreoAdicional
     {

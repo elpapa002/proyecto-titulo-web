@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // nombre y categoria padre para crear o editar una categoria
     public class CategoriaCrearDto
     {
         [Required(ErrorMessage = "El nombre de la categoría es obligatorio.")]

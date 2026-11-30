@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace CompraVenta.Api.DTOs
 {
+    // usuario que devuelve la API (sin la clave); claveTemporal solo viene al crear o restablecer
     public class UsuarioDto
     {
         // solo viene al crear un usuario o restablecer su clave desde el administrador

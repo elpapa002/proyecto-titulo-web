@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // oferta que devuelve la API, con el nombre y el precio normal del producto
     public class OfertaDto
     {
         public int Id { get; set; }

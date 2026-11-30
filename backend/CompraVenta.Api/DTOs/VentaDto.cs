@@ -1,5 +1,6 @@
 namespace CompraVenta.Api.DTOs
 {
+    // compra o venta que devuelve la API, con su detalle y sus estados
     public class VentaDto
     {
         public int Id { get; set; }

@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 
 namespace CompraVenta.Api.Utilidades
 {
-    // el frontend manda la clave ya cifrada con bcrypt (src/utils/clave.js)
+    // el frontend manda la clave ya cifrada con bcrypt (frontend/src/utils/clave.js)
     // y aca se vuelve a cifrar antes de guardarla
     public static class Claves
     {

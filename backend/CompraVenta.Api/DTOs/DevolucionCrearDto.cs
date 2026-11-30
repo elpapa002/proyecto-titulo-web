@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // lo que manda el cliente para pedir la devolucion de un producto
     public class DevolucionCrearDto
     {
         [Range(1, int.MaxValue, ErrorMessage = "Falta la compra que se devuelve.")]

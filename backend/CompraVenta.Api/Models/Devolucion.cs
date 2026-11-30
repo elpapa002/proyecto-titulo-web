@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla devolucion: devolucion de un producto que pide el cliente
     [Table("devolucion")]
     public class Devolucion
     {

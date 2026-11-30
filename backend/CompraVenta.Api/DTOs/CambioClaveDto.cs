@@ -3,6 +3,7 @@ using CompraVenta.Api.Utilidades;
 
 namespace CompraVenta.Api.DTOs
 {
+    // clave actual y clave nueva para cambiar la clave
     public class CambioClaveDto
     {
         public string Run { get; set; }

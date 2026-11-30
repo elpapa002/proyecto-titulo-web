@@ -3,6 +3,7 @@ using CompraVenta.Api.Utilidades;
 
 namespace CompraVenta.Api.DTOs
 {
+    // datos de la pantalla de registro: persona, roles, telefonos, correos, direcciones y empresa
     public class RegistroDto
     {
         [Required(ErrorMessage = "El RUN es obligatorio.")]

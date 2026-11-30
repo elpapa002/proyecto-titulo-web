@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla direccion: direcciones de despacho de una persona
     [Table("direccion")]
     public class Direccion
     {

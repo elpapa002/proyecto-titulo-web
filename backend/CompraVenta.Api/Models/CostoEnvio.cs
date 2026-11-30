@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace CompraVenta.Api.Models
 {
+    // tabla costo_envio: costo y dias de despacho de un emprendedor a una comuna
     [Table("costo_envio")]
     public class CostoEnvio
     {

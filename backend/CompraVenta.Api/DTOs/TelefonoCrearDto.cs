@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // telefono que se agrega o se edita
     public class TelefonoCrearDto
     {
         public int UsuarioId { get; set; }

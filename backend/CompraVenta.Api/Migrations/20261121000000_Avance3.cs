@@ -12,6 +12,7 @@ namespace CompraVenta.Api.Migrations
     [Migration("20261121000000_Avance3")]
     public partial class Avance3 : Migration
     {
+        // agrega las tablas y columnas del Avance 3
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
@@ -151,6 +152,7 @@ namespace CompraVenta.Api.Migrations
                 oldMaxLength: 100);
         }
 
+        // deshace los cambios del Avance 3
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropForeignKey(name: "FK_detalle_venta_variante_id", table: "detalle_venta");

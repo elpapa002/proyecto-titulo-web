@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // cambios del pedido que hace el emprendedor (estado, transportista y seguimiento)
     public class VentaEditarDto
     {
         public string EstadoPedido { get; set; }

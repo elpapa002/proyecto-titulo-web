@@ -3,8 +3,10 @@ using CompraVenta.Api.Models;
 
 namespace CompraVenta.Api.Utilidades
 {
+    // pasa los modelos de la base a los DTO que devuelve la API
     public static class Mapeo
     {
+        // usuario de la base -> UsuarioDto (sin el hash de la clave)
         public static UsuarioDto DeUsuario(Usuario usuario)
         {
             var roles = new List<string>();
@@ -26,6 +28,7 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // compania de la base -> CompaniaDto
         public static CompaniaDto DeCompania(Compania compania)
         {
             return new CompaniaDto
@@ -41,6 +44,7 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // categoria de la base -> CategoriaDto
         public static CategoriaDto DeCategoria(Categoria categoria)
         {
             return new CategoriaDto
@@ -52,12 +56,14 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // devuelve la oferta del producto que esta vigente hoy, o null si no tiene
         public static Oferta OfertaVigente(Producto producto)
         {
             var hoy = Validaciones.Hoy();
             return producto.Ofertas.FirstOrDefault(o => o.Inicio <= hoy && o.Fin >= hoy);
         }
 
+        // producto de la base -> ProductoDto, con su oferta vigente, variantes, fotos y relacionados
         public static ProductoDto DeProducto(Producto producto)
         {
             var oferta = OfertaVigente(producto);
@@ -111,6 +117,7 @@ namespace CompraVenta.Api.Utilidades
             return (int)Math.Round((double)precio * oferta.PrecioOferta / producto.Precio, MidpointRounding.AwayFromZero);
         }
 
+        // oferta de la base -> OfertaDto, con el nombre y el precio normal del producto
         public static OfertaDto DeOferta(Oferta oferta)
         {
             return new OfertaDto
@@ -127,6 +134,7 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // costo de envio de la base -> CostoEnvioDto
         public static CostoEnvioDto DeCostoEnvio(CostoEnvio costo)
         {
             return new CostoEnvioDto
@@ -139,6 +147,7 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // direccion de la base -> DireccionDto
         public static DireccionDto DeDireccion(Direccion direccion)
         {
             return new DireccionDto
@@ -153,11 +162,13 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // correo adicional de la base -> CorreoDto
         public static CorreoDto DeCorreo(CorreoAdicional correo)
         {
             return new CorreoDto { Id = correo.Id, UsuarioId = correo.UsuarioId, Correo = correo.Correo };
         }
 
+        // configuracion de envio de la base -> ConfiguracionEnvioDto
         public static ConfiguracionEnvioDto DeConfiguracionEnvio(ConfiguracionEnvio configuracion)
         {
             return new ConfiguracionEnvioDto
@@ -172,6 +183,7 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // telefono de la base -> TelefonoDto
         public static TelefonoDto DeTelefono(Telefono telefono)
         {
             return new TelefonoDto
@@ -182,6 +194,7 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // venta de la base -> VentaDto, con su detalle, medio de pago y estados
         public static VentaDto DeVenta(Venta venta)
         {
             return new VentaDto
@@ -214,6 +227,7 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // pregunta de la base -> PreguntaDto, con el nombre del cliente y del producto
         public static PreguntaDto DePregunta(Pregunta pregunta)
         {
             return new PreguntaDto
@@ -230,11 +244,13 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // una cotizacion respondida que ya paso su vigencia se muestra como Expirada
         public static string EstadoCotizacion(Cotizacion cotizacion)
         {
             return ReglasCotizacion.EstaExpirada(cotizacion) ? "Expirada" : cotizacion.Estado;
         }
 
+        // cotizacion de la base -> CotizacionDto, con su detalle, la respuesta y el precio reajustado si expiro
         public static CotizacionDto DeCotizacion(Cotizacion cotizacion)
         {
             var detalles = cotizacion.Detalles.OrderBy(d => d.Id).ToList();
@@ -280,6 +296,7 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // calificacion de la base -> CalificacionDto, con el nombre del cliente
         public static CalificacionDto DeCalificacion(Calificacion calificacion)
         {
             return new CalificacionDto
@@ -297,6 +314,7 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // devolucion de la base -> DevolucionDto
         public static DevolucionDto DeDevolucion(Devolucion devolucion)
         {
             return new DevolucionDto
@@ -319,6 +337,7 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // mensaje de la base -> MensajeDto
         public static MensajeDto DeMensaje(Mensaje mensaje)
         {
             return new MensajeDto
@@ -332,6 +351,7 @@ namespace CompraVenta.Api.Utilidades
             };
         }
 
+        // notificacion de la base -> NotificacionDto
         public static NotificacionDto DeNotificacion(Notificacion notificacion)
         {
             return new NotificacionDto

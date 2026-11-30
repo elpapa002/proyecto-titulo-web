@@ -2,6 +2,7 @@ using System.Net;
 
 namespace CompraVenta.Api.Utilidades
 {
+    // dice si una direccion es de este computador o de la red local (se usa en CORS)
     public static class Red
     {
         // true si la pagina viene de este computador o de una IP de red local (192.168.x.x, 10.x.x.x o 172.16 a 172.31)

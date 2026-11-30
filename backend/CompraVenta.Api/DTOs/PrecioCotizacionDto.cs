@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // precio que pone el emprendedor a un producto de la cotizacion
     public class PrecioCotizacionDto
     {
         public int? ProductoId { get; set; }

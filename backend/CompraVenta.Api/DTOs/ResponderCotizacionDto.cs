@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CompraVenta.Api.DTOs
 {
+    // respuesta del emprendedor a una cotizacion: precios, total y comentario
     public class ResponderCotizacionDto
     {
         [Required(ErrorMessage = "Debe indicar los precios.")]
